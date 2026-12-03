@@ -16,24 +16,25 @@ Run `ng build` to build the project. The build artifacts will be stored in the `
 
 ## Deploy to Cloudflare Pages
 
-This project is configured for a static Cloudflare Pages deployment. Angular prerenders the site during the build; the browser bundle is published from `dist/womens-christmas-carnival-2026/browser`.
+This project is deployed to Cloudflare as a Worker with static assets. Angular prerenders the site during the build; the browser bundle in `dist/womens-christmas-carnival-2026/browser` is served through the `[assets]` section of `wrangler.toml`.
 
-For Git-based deployments, connect this repository to Cloudflare Pages and use:
+For Workers Builds (Git-based deployments), use:
 
 - Build command: `npm run build`
-- Build output directory: `dist/womens-christmas-carnival-2026/browser`
+- Deploy command: `npx wrangler deploy`
 
-For a manual deployment, authenticate with Wrangler, create the Pages project once, then build and deploy:
+`wrangler.toml` sets `not_found_handling = "single-page-application"`, so client-side routes continue to work on refresh.
+
+For a manual deployment, authenticate with Wrangler, then build and deploy:
 
 ```sh
 npx wrangler login
-npx wrangler pages project create womens-christmas-carnival-2026
 npm ci
 npm run build
-npm run pages:deploy
+npx wrangler deploy
 ```
 
-The `wrangler.toml` file records the Pages output directory. Cloudflare Pages serves the Angular app as an SPA, so client-side routes continue to work on refresh.
+Wrangler 4.170.0 requires Node.js 22.12.0 or later, so update Node.js before upgrading Wrangler.
 
 ## Running unit tests
 
