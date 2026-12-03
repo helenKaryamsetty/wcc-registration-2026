@@ -14,6 +14,12 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
 
+## Supabase phone-number uniqueness
+
+After the initial Supabase schema has been created, run
+[`20261204000000_unique_registration_phone.sql`](./supabase/migrations/20261204000000_unique_registration_phone.sql)
+in Supabase Dashboard > SQL Editor. The migration enforces one registration per phone number and updates the registration RPC to return a duplicate-phone error. If existing registrations contain duplicate numbers, resolve those records before running the migration.
+
 ## Deploy to Cloudflare Pages
 
 This project is deployed to Cloudflare as a Worker with static assets. Angular prerenders the site during the build; the browser bundle in `dist/womens-christmas-carnival-2026/browser` is served through the `[assets]` section of `wrangler.toml`.

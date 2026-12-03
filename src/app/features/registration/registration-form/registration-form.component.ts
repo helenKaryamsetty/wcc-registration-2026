@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Output, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Registration } from '../../../core/models/registration.model';
-import { RegistrationService } from '../../../core/services/registration.service';
+import { DuplicatePhoneError, RegistrationService } from '../../../core/services/registration.service';
 import { optionalEmailValidator, phoneValidator } from '../../../core/validators/form-validators';
 
 @Component({
@@ -47,8 +47,12 @@ export class RegistrationFormComponent {
         (this.clientToken ??= crypto.randomUUID()),
       );
       this.registered.emit(registration);
-    } catch {
-      this.errorMessage.set('We could not save your registration. Please check your connection and try again.');
+    } catch (error) {
+      this.errorMessage.set(
+        error instanceof DuplicatePhoneError
+          ? 'This phone number is already registered. Please use a different number.'
+          : 'We could not save your registration. Please check your connection and try again.',
+      );
     } finally {
       this.submitting.set(false);
     }

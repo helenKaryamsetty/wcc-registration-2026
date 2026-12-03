@@ -10,6 +10,13 @@ interface RegisterRow {
   created_at: string;
 }
 
+export class DuplicatePhoneError extends Error {
+  constructor() {
+    super('This phone number is already registered.');
+    this.name = 'DuplicatePhoneError';
+  }
+}
+
 @Injectable({ providedIn: 'root' })
 export class RegistrationService {
   private readonly supabase = inject(SupabaseService);
@@ -28,6 +35,10 @@ export class RegistrationService {
     });
 
     const row = (Array.isArray(data) ? data[0] : data) as RegisterRow | undefined;
+    if (error?.code === '23505' && error.message.includes('registrations_phone_key')) {
+      throw new DuplicatePhoneError();
+    }
+
     if (error || !row) {
       throw new Error(error?.message ?? 'Registration could not be saved.');
     }
