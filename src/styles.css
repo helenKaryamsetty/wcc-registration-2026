@@ -1,1 +1,73 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --burgundy: #8a1230;
+  --red: #c8102e;
+  --red-deep: #8f0c22;
+  --gold: #c9993a;
+  --gold-light: #f6dc8e;
+  --cream: #fff6ea;
+  --blush: #fbe3cf;
+  --ink: #3a1c14;
+  --pad: clamp(14px, 4vw, 40px);
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-body: 'Poppins', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { min-height: 100%; margin: 0; }
+
+/* Warm cream poster backdrop with soft golden bokeh, like the flyer. */
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background-color: var(--blush);
+  background-image:
+    radial-gradient(circle at 7% 5%, rgba(255, 255, 255, .95) 0 50px, rgba(255, 255, 255, 0) 160px),
+    radial-gradient(circle at 93% 16%, rgba(255, 214, 140, .6) 0 36px, rgba(255, 214, 140, 0) 150px),
+    radial-gradient(circle at 10% 70%, rgba(255, 205, 130, .5) 0 46px, rgba(255, 205, 130, 0) 170px),
+    radial-gradient(circle at 90% 90%, rgba(255, 255, 255, .85) 0 56px, rgba(255, 255, 255, 0) 190px),
+    linear-gradient(180deg, #fff8ee 0%, #fdeedd 45%, #f8d9bf 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* Two layers of drifting golden snow. Tile height equals the travel distance so the loop is seamless. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: -320px;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+body::before {
+  background-size: 320px 320px;
+  background-image:
+    radial-gradient(circle at 40px 60px, #fff 0 2px, rgba(255, 184, 96, .55) 3.2px, transparent 5px),
+    radial-gradient(circle at 150px 20px, #fff 0 1.6px, rgba(255, 184, 96, .5) 2.8px, transparent 4.5px),
+    radial-gradient(circle at 250px 110px, #fff 0 2.4px, rgba(255, 184, 96, .55) 3.6px, transparent 5.5px),
+    radial-gradient(circle at 90px 190px, #fff 0 1.8px, rgba(255, 184, 96, .5) 3px, transparent 4.8px),
+    radial-gradient(circle at 290px 250px, #fff 0 2px, rgba(255, 184, 96, .5) 3.2px, transparent 5px),
+    radial-gradient(circle at 190px 290px, #fff 0 1.6px, rgba(255, 184, 96, .5) 2.8px, transparent 4.5px);
+  animation: snow-fall-a 26s linear infinite;
+}
+body::after {
+  background-size: 200px 200px;
+  background-image:
+    radial-gradient(circle at 30px 40px, #fff 0 3px, rgba(255, 170, 80, .45) 4.6px, transparent 7px),
+    radial-gradient(circle at 140px 120px, #fff 0 2.6px, rgba(255, 170, 80, .45) 4px, transparent 6.5px),
+    radial-gradient(circle at 80px 170px, #fff 0 3.2px, rgba(255, 170, 80, .45) 4.8px, transparent 7px);
+  animation: snow-fall-b 17s linear infinite;
+  opacity: .8;
+}
+@keyframes snow-fall-a { to { transform: translateY(320px); } }
+@keyframes snow-fall-b { to { transform: translateY(200px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+}

@@ -1,0 +1,135 @@
+:host { display: block; }
+
+.card {
+  position: relative;
+  padding: 1.6rem clamp(1rem, 4.5vw, 2rem) 1.7rem;
+  border: 2px solid transparent;
+  border-radius: 26px;
+  background:
+    linear-gradient(180deg, #fffefb, #fff6e8) padding-box,
+    linear-gradient(135deg, #f6e2a6, #c9993a 45%, #f3d58a 70%, #b8802a) border-box;
+  box-shadow: 0 26px 46px -22px rgba(138, 18, 48, .45);
+}
+
+.kicker {
+  margin: 0 0 .5rem;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 7vw, 2.4rem);
+  line-height: 1;
+  color: var(--red);
+}
+h2 {
+  margin: .15rem 0 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--burgundy);
+  font-size: clamp(1.25rem, 5vw, 1.7rem);
+  line-height: 1.2;
+}
+.sub { text-align: center; color: #5b4037; font-size: .92rem; margin: .4rem 0 0; }
+.divider {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: .9rem 0 1.3rem;
+  color: var(--gold);
+  font-size: .9rem;
+}
+.divider span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.divider span:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.field { margin-bottom: 1rem; }
+.input-wrap { position: relative; }
+.icon {
+  position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+  width: 20px; height: 20px; fill: none; stroke: var(--burgundy); stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round; pointer-events: none;
+}
+
+input {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem; /* 16px avoids iOS zoom */
+  padding: .95rem 1rem .95rem 3rem;
+  color: #2b1a16;
+  background: #fffdf9;
+  border: 1.5px solid #e6cfa5;
+  border-radius: 14px;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+input::placeholder { color: #7a6258; opacity: .85; }
+input:focus {
+  outline: none;
+  border-color: var(--red);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(200, 16, 46, .12);
+}
+.invalid input { border-color: #c0392b; }
+small { display: block; margin-top: .3rem; color: #c0392b; font-size: .78rem; }
+
+.error {
+  background: #fdecea; color: #8e1b10; border-radius: 12px;
+  padding: .7rem .9rem; font-size: .85rem; margin: 0 0 .9rem;
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+  margin-top: .6rem;
+  padding: 1rem;
+  border: 2px solid #e6bd5e;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: #fff;
+  background: linear-gradient(180deg, #e0243f, #b30f2a 55%, #8f0c22);
+  box-shadow: 0 14px 24px -10px rgba(143, 12, 34, .7), inset 0 1px 0 rgba(255, 255, 255, .35);
+  transition: transform .12s, filter .15s;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: skewX(-20deg);
+  animation: shine 3.6s ease-in-out infinite;
+}
+@keyframes shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+.btn-primary svg {
+  width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.btn-primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-primary:active:not(:disabled) { transform: scale(.98); }
+.btn-primary:disabled { opacity: .75; cursor: progress; }
+.btn-primary:focus-visible { outline: 3px solid rgba(200, 16, 46, .35); outline-offset: 3px; }
+
+.spinner {
+  width: 1.1rem; height: 1.1rem; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .4); border-top-color: #fff;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::after { animation: none; }
+}
+@media (max-width: 360px) {
+  .card { padding-inline: .85rem; }
+  input { padding-left: 2.7rem; }
+  input::placeholder { font-size: .9rem; }
+}

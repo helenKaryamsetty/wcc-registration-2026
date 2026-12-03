@@ -1,0 +1,78 @@
+<main class="page">
+  <svg class="sprig-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="cn-needles" fill="none" stroke-linecap="round" d="M12 0l16-15M12 0l16 15M32 0l18-17M32 0l18 17M54 0l20-18M54 0l20 18M78 0l20-16M78 0l20 16M102 0l18-14M102 0l18 14M126 0l14-11M126 0l14 11M150 0l10 0" />
+      <g id="cn-sprig">
+        <path d="M0 0H150" stroke="#3d5f2f" stroke-width="3" stroke-linecap="round" />
+        <use href="#cn-needles" stroke="#2e6b3a" stroke-width="3.6" />
+        <use href="#cn-needles" stroke="#5aa05a" stroke-width="1.4" transform="translate(2 -1.5)" />
+        <g fill="#d4142f"><circle cx="24" cy="-4" r="6.5" /><circle cx="35" cy="7" r="6.5" /><circle cx="31" cy="-14" r="6.5" /></g>
+        <g fill="#fff" opacity=".7"><circle cx="22" cy="-6" r="1.6" /><circle cx="33" cy="5" r="1.6" /><circle cx="29" cy="-16" r="1.6" /></g>
+      </g>
+    </defs>
+  </svg>
+
+  <svg class="corner corner--tr" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
+    <use href="#cn-sprig" transform="translate(216 -2) rotate(148)" />
+    <use href="#cn-sprig" transform="translate(216 -2) rotate(118) scale(.8)" />
+  </svg>
+  <svg class="corner corner--bl" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
+    <use href="#cn-sprig" transform="translate(216 -2) rotate(148)" />
+    <use href="#cn-sprig" transform="translate(216 -2) rotate(118) scale(.8)" />
+  </svg>
+
+  <div class="flyer">
+    <div class="col col--left">
+    <app-carnival-header />
+
+    <ul class="perks" aria-label="What's happening at the carnival">
+      <li><span aria-hidden="true">🍽️</span> Food Village</li>
+      <li><span aria-hidden="true">🎯</span> Game Stalls</li>
+      <li><span aria-hidden="true">🛍️</span> Business Stalls</li>
+      <li><span aria-hidden="true">🎶</span> Carols</li>
+      <li><span aria-hidden="true">🎄</span> Christmas Experiences</li>
+      <li><span aria-hidden="true">✨</span> And More</li>
+    </ul>
+    </div>
+
+    <div class="col col--right">
+    <section class="panel">
+      @if (registration(); as reg) {
+        @if (qrDataUrl()) {
+          <app-entry-ticket [registration]="reg" [qrDataUrl]="qrDataUrl()" (registerAnother)="reset()" />
+        } @else if (qrFailed()) {
+          <div class="notice">
+            <p>Your registration <strong>{{ reg.registrationCode }}</strong> is saved, but the QR could not be drawn.</p>
+            <button type="button" (click)="generateQr()">Try again</button>
+          </div>
+        } @else {
+          <div class="notice"><p>Creating your entry pass…</p></div>
+        }
+      } @else {
+        <app-registration-form (registered)="onRegistered($event)" />
+      }
+    </section>
+
+    <section class="details" aria-label="Event details">
+      <div class="d-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
+        <p class="d-big">{{ dateDay }}</p>
+        <p class="d-sm">{{ dateRest }}</p>
+        <p class="d-sm">{{ event.day }}</p>
+      </div>
+      <div class="d-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5.2l3.4 2" /></svg>
+        <p class="d-sm">Gates open</p>
+        <p class="d-sm">at</p>
+        <p class="d-red">{{ event.gates }}</p>
+      </div>
+      <div class="d-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.2A7 7 0 0 1 19 9.8C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.8" r="2.6" /></svg>
+        <p class="d-venue">{{ event.venue }}</p>
+      </div>
+    </section>
+
+    <p class="free"><span>Entry is free</span></p>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,22 @@
+<section class="card">
+  <div class="seal" aria-hidden="true">✓</div>
+  <h2>Registration Successful!</h2>
+  <p class="lead">You're all set, <strong>{{ registration.fullName }}</strong>.<br />See you at the Women's Christmas Carnival!</p>
+
+  <div class="ticket">
+    <img [src]="qrDataUrl" [alt]="'QR code for ' + registration.registrationCode" width="220" height="220" />
+    <div class="label">Your Entry Ticket</div>
+    <p class="id-title">Registration ID</p>
+    <p class="id">{{ registration.registrationCode }}</p>
+  </div>
+
+  <button type="button" class="btn-gold" (click)="download()">⬇ Download Ticket</button>
+  <button type="button" class="btn-outline" (click)="registerAnother.emit()">Register Another Person</button>
+  <p class="hint">Save this ticket — you'll scan the QR at the gate.</p>
+
+  <ul class="info">
+    <li><strong>{{ event.date }}</strong>{{ event.day }}</li>
+    <li><strong>{{ event.gates }}</strong>Gates open</li>
+    <li><strong>{{ event.venue }}</strong>Venue</li>
+  </ul>
+</section>

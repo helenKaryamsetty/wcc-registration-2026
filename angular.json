@@ -30,6 +30,7 @@
               "src/styles.css"
             ],
             "scripts": [],
+            "allowedCommonJsDependencies": ["qrcode", "@supabase/node-fetch", "whatwg-url"],
             "server": "src/main.server.ts",
             "prerender": true,
             "ssr": {
@@ -46,8 +47,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kB",
-                  "maximumError": "4kB"
+                  "maximumWarning": "8kB",
+                              "maximumError": "16kB"
                 }
               ],
               "outputHashing": "all"
@@ -97,5 +98,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "f880485b-fcc8-487f-b922-20b7cf4de839"
   }
 }

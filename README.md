@@ -14,6 +14,27 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
 
+## Deploy to Cloudflare Pages
+
+This project is configured for a static Cloudflare Pages deployment. Angular prerenders the site during the build; the browser bundle is published from `dist/womens-christmas-carnival-2026/browser`.
+
+For Git-based deployments, connect this repository to Cloudflare Pages and use:
+
+- Build command: `npm run build`
+- Build output directory: `dist/womens-christmas-carnival-2026/browser`
+
+For a manual deployment, authenticate with Wrangler, create the Pages project once, then build and deploy:
+
+```sh
+npx wrangler login
+npx wrangler pages project create womens-christmas-carnival-2026
+npm ci
+npm run build
+npm run pages:deploy
+```
+
+The `wrangler.toml` file records the Pages output directory. Cloudflare Pages serves the Angular app as an SPA, so client-side routes continue to work on refresh.
+
 ## Running unit tests
 
 Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
